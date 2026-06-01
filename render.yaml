@@ -1,0 +1,40 @@
+services:
+  # 1. Backend Web Service (FastAPI running inside Docker)
+  - type: web
+    name: inventory-backend-api
+    plan: free
+    env: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: backend
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: inventory-postgres-db
+          property: connectionString
+      - key: CORS_ORIGINS
+        value: https://inventory-system-web.onrender.com
+      - key: PORT
+        value: 10000
+
+  # 2. Frontend Static Site (React static hosting)
+  - type: web
+    name: inventory-system-web
+    plan: free
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://inventory-backend-api.onrender.com/api
+    routes:
+      # Rewrite all requests to index.html to support React Router client-side routing
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  # 3. PostgreSQL Database Instance
+  - name: inventory-postgres-db
+    plan: free
+    postgresMajorVersion: 16

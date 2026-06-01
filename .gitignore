@@ -1,0 +1,28 @@
+# Python files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Node files
+node_modules/
+dist/
+build/
+.npm
+*.log
+
+# Databases and Local Configurations
+*.sqlite
+*.db
+.env
+.env.local
+
+# IDEs and System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
